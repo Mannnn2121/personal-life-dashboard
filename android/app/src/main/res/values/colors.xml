@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#285B59</color>
+    <color name="colorPrimaryDark">#285B59</color>
+    <color name="colorAccent">#285B59</color>
+    <color name="warmPaper">#F7F6F1</color>
+    <color name="warmSurface">#FAF9F5</color>
+</resources>

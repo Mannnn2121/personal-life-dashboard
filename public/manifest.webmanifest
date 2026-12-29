@@ -1,0 +1,19 @@
+{
+  "name": "Personal Life Dashboard",
+  "short_name": "Life Dashboard",
+  "description": "Satu ruang tenang untuk mengelola akademik, keuangan, kesehatan, gym, produktivitas, dokumen, dan utilitas harian secara offline-first.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F6F1",
+  "theme_color": "#285B59",
+  "lang": "id",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

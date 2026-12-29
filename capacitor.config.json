@@ -1,0 +1,18 @@
+{
+  "appId": "com.personallife.dashboard",
+  "appName": "Personal Life Dashboard",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false,
+    "backgroundColor": "#F7F6F1"
+  },
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_notify",
+      "iconColor": "#285B59"
+    }
+  }
+}
