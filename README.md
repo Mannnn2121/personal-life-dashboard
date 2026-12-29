@@ -1,102 +1,78 @@
-<div align="center">
+# Personal Life Dashboard
 
-# 🌿 Personal Life Dashboard
+![Platform](https://img.shields.io/badge/platform-Android%20%7C%20Web-285B59?style=flat)
+![React](https://img.shields.io/badge/React-19.3-20232A?style=flat)
+![TypeScript](https://img.shields.io/badge/TypeScript-7.1-3178C6?style=flat)
+![Release](https://img.shields.io/badge/APK-v1.0.0-16A34A?style=flat)
 
-**Hub manajemen kehidupan pribadi *offline-first* untuk Android & Web — menyatukan agenda, jadwal kuliah dengan OCR/PDF, pelacak gym, keuangan, kesehatan, produktivitas, brankas dokumen ber-PIN, dan alat bantu QR dalam satu ruang tenang.**
+An offline-first personal organizer for Android and web. It keeps daily schedules, university timetables (with PDF/OCR import and local alarms), gym logs, personal finances, health habits, PIN-locked documents, and QR utilities in one app—with all data stored locally on your device.
 
-[![Android APK](https://img.shields.io/badge/Android-APK%20v1.0.0-285B59?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Mannnn2121/personal-life-dashboard/releases/latest)
-[![React 19](https://img.shields.io/badge/React-19.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://react.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.1-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![Tailwind CSS v4](https://img.shields.io/badge/Tailwind-4.3-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8)](https://tailwindcss.com/)
-[![Capacitor 7](https://img.shields.io/badge/Capacitor-7.6-119EFF?style=for-the-badge&logo=capacitor&logoColor=white)](https://capacitorjs.com/)
+> [!TIP]
+> **Download Android APK:** Get `Personal-Life-Dashboard-v1.0.0.apk` (4.65 MB) from the [latest GitHub Release](https://github.com/Mannnn2121/personal-life-dashboard/releases/latest).
 
-[📥 **Download APK Terbaru**](https://github.com/Mannnn2121/personal-life-dashboard/releases/latest) · [🧩 10 Modul](#-10-modul-utama) · [⚙️ Pengaturan](#-panduan-pengaturan--privasi) · [🛠️ Build Mandiri](#️-cara-menjalankan--build)
+## Modules
 
-</div>
+- **Home** (`HomePage`): Daily overview, greeting, active class alarm banner, and quick shortcuts.
+- **Agenda** (`AgendaPage`): Day-to-day schedule, tasks, and recurring reminders.
+- **Gym** (`GymPage`): Workout logging with exercise machine illustrations (`MachineIllustration`) and progress charts (`gymAnalytics`).
+- **Study** (`StudyPage`): Course management with automatic PDF/image timetable parsing (`pdfjs-dist` + `tesseract.js` OCR) and local class alarms via Capacitor notifications.
+- **Finance** (`FinancePage`): Income/expense tracker with category summaries and cashflow charts.
+- **Health** (`HealthPage`): Daily water intake goal and personal health logs.
+- **Productivity** (`ProductivityPage`): To-dos, habits, and daily focus tracking.
+- **Files** (`FilesPage`): Local vault for important documents protected by an optional PIN lock.
+- **Tools** (`ToolsPage`): Built-in QR code generator (`qrcode`) and QR scanner (`jsqr`).
+- **Profile** (`ProfilePage`): App settings, security PIN, backups, and data exports.
 
----
+## Settings and Data Controls
 
-## 🧩 10 Modul Utama
+All configuration lives in **Profile** (`ProfilePage`):
 
-| Modul | Halaman | Fungsi Utama |
-| --- | --- | --- |
-| **Beranda** | `HomePage` | Ringkasan harian, sapaan personal, status alarm kuliah, dan akses cepat ke seluruh modul. |
-| **Agenda** | `AgendaPage` | Kelola jadwal harian, kegiatan, dan pengingat rutin dengan tampilan bersih. |
-| **Gym** | `GymPage` | Log latihan beban dilengkapi **ilustrasi mesin latihan** (`MachineIllustration`) dan analitik progres (`gymAnalytics`). |
-| **Study** | `StudyPage` | Manajemen perkuliahan dengan fitur **upload jadwal PDF/gambar otomatis** (`pdfjs-dist` + OCR `tesseract.js`) serta **Alarm Kuliah** via *Local Notifications*. |
-| **Keuangan** | `FinancePage` | Pencatatan pemasukan, pengeluaran, dan visualisasi grafik arus kas pribadi. |
-| **Kesehatan** | `HealthPage` | Pantau target air minum harian dan catatan kesehatan tubuh. |
-| **Produktivitas** | `ProductivityPage` | Pelacakan tugas, kebiasaan, dan fokus harian. |
-| **Brankas Dokumen** | `FilesPage` | Penyimpanan dokumen penting yang dapat dikunci dengan **PIN keamanan lokal**. |
-| **Alat Bantu (Tools)** | `ToolsPage` | **QR Code Generator** (`qrcode`) dan **QR Scanner** (`jsqr`) langsung di dalam aplikasi. |
-| **Profil & Pengaturan** | `ProfilePage` | Pengelolaan identitas, satuan gym, PIN keamanan, ekspor/impor cadangan, dan reset data. |
-
----
-
-## ⚙️ Panduan Pengaturan & Privasi
-
-Seluruh data aplikasi bersifat **offline-first** (tersimpan secara lokal di perangkat secara *default*). Pengaturan berada di tab **Profil (`ProfilePage`)**:
-
-| Pengaturan | Keterangan |
+| Setting | Options / Behavior |
 | --- | --- |
-| **Identitas & Target Harian** | Atur **nama panggilan** untuk sapaan di Beranda dan **target air minum harian** (`ml`, minimal `500 ml`). |
-| **Satuan Beban Gym** | Beralih cepat antara kilogram (**`kg`**) dan pon (**`lb`**). |
-| **Keamanan PIN** | Aktifkan PIN minimal **4 karakter/angka** (disimpan dalam bentuk *hash* lokal) untuk melindungi dokumen sensitif di Brankas Dokumen. |
-| **Cadangan & Pulihkan Data** | **Export Full Backup (`.json`)** dan **Import/Restore** seluruh state aplikasi kapan saja tanpa butuh cloud. |
-| **Ekspor Laporan** | Export **CSV** terpisah untuk data **Keuangan**, **Gym**, dan **Kesehatan**, serta fitur **Laporan Cetak (*Printable Report*)**. |
-| **Reset Data** | Opsi untuk mengembalikan data contoh (*seed data*) atau mengosongkan seluruh data dari awal. |
-| **Navigasi & Shortcut** | Mendukung **tombol Back fisik Android** (menutup modal/kembali ke Beranda, tekan 2× untuk keluar) dan pintasan **`Ctrl + K`** untuk **Pencarian Global**. |
+| Identity and Water Goal | Set your display name for the home greeting and a daily water intake target in `ml` (minimum `500 ml`). |
+| Gym Weight Unit | Switch workout weights between `kg` and `lb`. |
+| Security PIN | Optional PIN lock (minimum 4 characters, hashed locally) to guard sensitive entries in the Files vault. |
+| Full Backup / Restore | Export and import the entire app state as a single `.json` file with no cloud account required. |
+| Data Exports | Export separate `.csv` files for Finance, Gym, and Health, or generate a printable summary report. |
+| Reset Data | Restore sample seed data or wipe everything to start blank. |
+| Navigation Shortcuts | Android hardware back button closes modals/returns to Home (double-back exits); `Ctrl+K` opens global search on desktop/web. |
 
----
-
-## 🧰 Tech Stack
-
-- **Core**: React 19, TypeScript, Vite 8
-- **Styling**: Tailwind CSS v4, Lucide React
-- **Native / Android**: Capacitor 7 (`com.personallife.dashboard`) — `App`, `Filesystem`, `LocalNotifications`, `Share`
-- **PDF, OCR & QR**: `pdfjs-dist`, `tesseract.js`, `qrcode`, `jsqr`
-
----
-
-## 📂 Struktur Proyek
+<details>
+<summary><strong>Project Structure</strong></summary>
 
 ```text
 personal-life-dashboard/
-├── android/               # Proyek native Android (Capacitor 7)
-├── public/                # Aset statis aplikasi
+├── android/               # Capacitor 7 Android project (com.personallife.dashboard)
+├── public/                # Static assets
 ├── src/
-│   ├── components/        # Modal, Charts, Gym Illustrations, Schedule Upload, Alarm Banner
-│   ├── context/           # State management global (AppContext)
-│   ├── db/                # Local storage helper, PIN hashing & seed data
-│   ├── pages/             # 10 halaman modul utama aplikasi
-│   ├── types/             # Definisi tipe TypeScript
-│   └── utils/             # Alarm kuliah, export CSV/JSON/Print, gym analytics, parser jadwal
-├── capacitor.config.json  # Konfigurasi Capacitor Android
+│   ├── components/        # Charts, modals, gym illustrations, schedule upload, alarm banner
+│   ├── context/           # AppContext global state
+│   ├── db/                # Local storage wrapper, PIN hashing, seed data
+│   ├── pages/             # 10 module pages
+│   ├── types/             # TypeScript models
+│   └── utils/             # Alarms, CSV/JSON/print exports, gym analytics, schedule parser
+├── capacitor.config.json
 ├── package.json
 └── vite.config.ts
 ```
 
----
+</details>
 
-## 🛠️ Cara Menjalankan & Build
+<details>
+<summary><strong>Build from Source</strong></summary>
 
 ```bash
-# 1. Install dependensi
 npm install
 
-# 2. Jalankan mode development
+# Run local dev server
 npm run dev
 
-# 3. Build web produksi
+# Build production web bundle
 npm run build
 
-# 4. Sinkronkan ke Android & buka di Android Studio
+# Sync and open Android project in Android Studio
 npx cap sync android
 npx cap open android
 ```
 
----
-
-## 📥 Download APK
-
-Unduh APK Android siap pasang (**`Personal-Life-Dashboard-v1.0.0.apk`**) di halaman [**GitHub Releases**](https://github.com/Mannnn2121/personal-life-dashboard/releases/latest).
+</details>
